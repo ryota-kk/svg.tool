@@ -1,0 +1,56 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+uploads/
+
+# Environment files
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend Python
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local storage and generated user files
+backend/app/storage/*
+!backend/app/storage/.gitkeep
+!backend/app/storage/originals/
+backend/app/storage/originals/*
+!backend/app/storage/originals/.gitkeep
+!backend/app/storage/processed/
+backend/app/storage/processed/*
+!backend/app/storage/processed/.gitkeep
+!backend/app/storage/previews/
+backend/app/storage/previews/*
+!backend/app/storage/previews/.gitkeep
+!backend/app/storage/results/
+backend/app/storage/results/*
+!backend/app/storage/results/.gitkeep
+
+# Generated reports and outputs
+outputs/*
+!outputs/.gitkeep

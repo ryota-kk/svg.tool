@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: label-vectorizer-backend
+    environment:
+      STORAGE_DIR: /app/app/storage
+      DATABASE_PATH: /app/app/storage/label_vectorizer.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app/storage:/app/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: label-vectorizer-frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
