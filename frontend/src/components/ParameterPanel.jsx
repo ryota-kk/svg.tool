@@ -24,7 +24,7 @@ export default function ParameterPanel({
   const isColorMode = params.mode === "color_flat";
 
   return (
-    <aside className="panel">
+    <aside className="panel" data-edit-id="parameter-panel" data-edit-label="Parameter panel">
       <h2>参数调节</h2>
 
       <label className="field">
@@ -218,7 +218,7 @@ export default function ParameterPanel({
         <small>数值越大，路径越平滑。</small>
       </label>
 
-      <details className="panel-section advanced-settings">
+      <details className="panel-section advanced-settings" data-edit-id="parameter-advanced-settings" data-edit-label="Advanced settings">
         <summary>高级设置</summary>
 
         <label className="field">
@@ -308,14 +308,14 @@ export default function ParameterPanel({
         </label>
       </details>
 
-      <div className="panel-actions">
-        <button type="button" disabled={disabled} onClick={onRegenerate}>
+      <div className="panel-actions" data-edit-id="parameter-panel-actions" data-edit-label="Parameter panel actions">
+        <button type="button" disabled={disabled} onClick={onRegenerate} data-edit-id="parameter-regenerate-button" data-edit-label="Panel regenerate button">
           {disabled ? "生成中..." : "重新生成 SVG"}
         </button>
-        <button className="secondary-button" type="button" disabled={!canDownload || disabled} onClick={onDownload}>
+        <button className="secondary-button" type="button" disabled={!canDownload || disabled} onClick={onDownload} data-edit-id="parameter-download-svg-button" data-edit-label="Panel download SVG button">
           下载 SVG
         </button>
-        <button className="secondary-button" type="button" disabled={!canDownloadPng || disabled} onClick={onDownloadPng}>
+        <button className="secondary-button" type="button" disabled={!canDownloadPng || disabled} onClick={onDownloadPng} data-edit-id="parameter-download-png-button" data-edit-label="Panel download PNG button">
           下载 PNG 预览图
         </button>
       </div>

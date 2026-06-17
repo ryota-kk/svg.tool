@@ -30,8 +30,10 @@ select {
 }
 
 .site-home {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  padding: 56px 40px;
+  padding: 32px 40px 56px;
   background: #f5f7fa;
 }
 
@@ -43,7 +45,8 @@ select {
 }
 
 .site-hero {
-  padding: 32px 0 28px;
+  margin-top: 28px;
+  padding: 8px 0 28px;
 }
 
 .site-eyebrow {
@@ -86,6 +89,41 @@ select {
 
 .site-section {
   margin-top: 28px;
+}
+
+.site-home [data-edit-id="home-tools-section"] {
+  margin-top: 0;
+}
+
+@media (min-width: 861px) {
+  .site-home {
+    --home-content-width: min(1168px, 100%);
+    --home-panel-grid-width: min(1032px, 100%);
+    padding: 48px max(40px, 9.1vw) 56px max(40px, 20.9vw);
+  }
+
+  .site-home [data-edit-id="home-tools-section"] {
+    align-self: flex-start;
+    margin-left: min(0.1vw, 2px);
+    margin-right: auto;
+    width: var(--home-content-width);
+  }
+
+  .site-home [data-edit-id="home-hero"] {
+    align-self: flex-start;
+    margin-left: 0;
+    margin-right: auto;
+    width: var(--home-content-width);
+  }
+
+  .site-home [data-edit-id="home-fit-grid"] {
+    align-self: flex-start;
+    margin-left: min(3.6vw, 61px);
+    margin-right: auto;
+    width: var(--home-panel-grid-width);
+    grid-template-columns: repeat(2, minmax(0, 511px));
+    justify-content: space-between;
+  }
 }
 
 .site-section h2,

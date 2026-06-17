@@ -69,34 +69,38 @@ export default function HistoryPage({ onBack, onOpenTask }) {
   }, []);
 
   return (
-    <main className="app-shell single-column">
-      <section className="workspace">
-        <div className="result-header">
-          <div className="masthead">
-            <p>Label Vectorizer MVP</p>
+    <main className="app-shell single-column" data-edit-id="history-page" data-edit-label="History page">
+      <section className="workspace" data-edit-id="history-workspace" data-edit-label="History workspace">
+        <div className="result-header" data-edit-id="history-header" data-edit-label="History header">
+          <div className="masthead" data-edit-id="history-masthead" data-edit-label="History masthead">
+            <p data-edit-id="history-eyebrow" data-edit-label="History eyebrow">Label Vectorizer MVP</p>
             <h1>历史记录</h1>
           </div>
-          <div className="header-actions">
-            <button className="secondary-button" type="button" onClick={onBack}>
+          <div className="header-actions" data-edit-id="history-header-actions" data-edit-label="History header actions">
+            <button className="secondary-button" type="button" onClick={onBack} data-edit-id="history-back-button" data-edit-label="History back button">
               返回上传页
             </button>
           </div>
         </div>
 
-        {message ? <p className={`status ${status}`}>{message}</p> : null}
+        {message ? (
+          <p className={`status ${status}`} data-edit-id="history-status" data-edit-label="History status">
+            {message}
+          </p>
+        ) : null}
 
         {tasks.length ? (
-          <section className="history-list">
+          <section className="history-list" data-edit-id="history-list" data-edit-label="History list">
             {tasks.map((task) => (
-              <article className="history-item" key={task.task_id}>
-                <div className="history-thumb">
+              <article className="history-item" key={task.task_id} data-edit-id={`history-item-${task.task_id}`} data-edit-label="History item">
+                <div className="history-thumb" data-edit-id={`history-thumb-${task.task_id}`} data-edit-label="History thumbnail">
                   {task.preview_url ? (
                     <img src={`${getAssetUrl(task.preview_url)}?t=${cacheKey}`} alt={`${task.original_filename || task.task_id} 预览`} />
                   ) : (
                     <span>无预览</span>
                   )}
                 </div>
-                <div className="history-main">
+                <div className="history-main" data-edit-id={`history-main-${task.task_id}`} data-edit-label="History item details">
                   <h2>{task.original_filename || task.task_id}</h2>
                   <dl>
                     <div>
@@ -129,7 +133,7 @@ export default function HistoryPage({ onBack, onOpenTask }) {
                     </div>
                   </dl>
                 </div>
-                <div className="history-actions">
+                <div className="history-actions" data-edit-id={`history-actions-${task.task_id}`} data-edit-label="History item actions">
                   <button className="primary-button" type="button" onClick={() => onOpenTask(task.task_id, task)}>
                     查看结果
                   </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import HistoryPage from "./pages/HistoryPage";
 import HomePage from "./pages/HomePage";
@@ -26,9 +26,39 @@ function getInitialUpload() {
 }
 
 export default function App() {
+  const appRootRef = useRef(null);
   const [page, setPage] = useState(getRoute);
   const [upload, setUpload] = useState(getInitialUpload);
   const [taskId, setTaskId] = useState(getTaskIdFromPath);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_VDE !== "true") {
+      return undefined;
+    }
+
+    let designMode = null;
+    let isDisposed = false;
+
+    import("./editor/design-mode").then(({ createDesignMode }) => {
+      if (isDisposed || !appRootRef.current) return;
+
+      designMode = createDesignMode({
+        root: appRootRef.current,
+        storageKey: "label-vectorizer-design-draft",
+        editableSelector: "[data-edit-id]",
+        exportTitle: "Label Vectorizer",
+        draftOnly: true,
+        autoTagNamespace: "label-vectorizer",
+      });
+
+      designMode.mount();
+    });
+
+    return () => {
+      isDisposed = true;
+      designMode?.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     function handlePopState() {
@@ -77,17 +107,21 @@ export default function App() {
     setPage("result");
   }
 
-  if (page === "history") {
-    return <HistoryPage onBack={openVector} onOpenTask={openResult} />;
-  }
+  let content;
 
   if (page === "result") {
-    return <ResultPage upload={upload} taskId={taskId} onBack={openVector} onHistory={openHistory} />;
+    content = <ResultPage upload={upload} taskId={taskId} onBack={openVector} onHistory={openHistory} />;
+  } else if (page === "vector") {
+    content = <HomePage onUploadComplete={handleUploadComplete} onHistory={openHistory} onHome={openHome} />;
+  } else if (page === "history") {
+    content = <HistoryPage onBack={openVector} onOpenTask={openResult} />;
+  } else {
+    content = <PersonalHomePage onOpenVector={openVector} />;
   }
 
-  if (page === "vector") {
-    return <HomePage onUploadComplete={handleUploadComplete} onHistory={openHistory} onHome={openHome} />;
-  }
-
-  return <PersonalHomePage onOpenVector={openVector} />;
+  return (
+    <div ref={appRootRef} className="label-vectorizer-design-root" data-design-root="label-vectorizer">
+      {content}
+    </div>
+  );
 }

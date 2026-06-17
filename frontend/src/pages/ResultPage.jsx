@@ -282,18 +282,18 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
 
   if (!currentTask && status !== "loading") {
     return (
-      <main className="app-shell single-column">
-        <section className="workspace upload-workspace">
-          <div className="masthead">
-            <p>Label Vectorizer MVP</p>
+      <main className="app-shell single-column" data-edit-id="result-empty-page" data-edit-label="Result empty state page">
+        <section className="workspace upload-workspace" data-edit-id="result-empty-workspace" data-edit-label="Result empty workspace">
+          <div className="masthead" data-edit-id="result-empty-masthead" data-edit-label="Result empty masthead">
+            <p data-edit-id="result-empty-eyebrow" data-edit-label="Result empty eyebrow">Label Vectorizer MVP</p>
             <h1>结果页</h1>
           </div>
           <p className="status error">{message || "任务不存在，请重新上传"}</p>
-          <div className="action-row">
-            <button className="primary-button" type="button" onClick={onBack}>
+          <div className="action-row" data-edit-id="result-empty-actions" data-edit-label="Result empty actions">
+            <button className="primary-button" type="button" onClick={onBack} data-edit-id="result-empty-back-button" data-edit-label="Result empty back button">
               返回上传
             </button>
-            <button className="secondary-button" type="button" onClick={onHistory}>
+            <button className="secondary-button" type="button" onClick={onHistory} data-edit-id="result-empty-history-button" data-edit-label="Result empty history button">
               返回历史记录
             </button>
           </div>
@@ -303,14 +303,14 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
   }
 
   return (
-    <main className="app-shell">
-      <section className="workspace">
-        <div className="result-header">
-          <div className="masthead">
-            <p>Label Vectorizer MVP</p>
+    <main className="app-shell" data-edit-id="result-page" data-edit-label="Result page">
+      <section className="workspace" data-edit-id="result-workspace" data-edit-label="Result workspace">
+        <div className="result-header" data-edit-id="result-header" data-edit-label="Result header">
+          <div className="masthead" data-edit-id="result-masthead" data-edit-label="Result masthead">
+            <p data-edit-id="result-eyebrow" data-edit-label="Result eyebrow">Label Vectorizer MVP</p>
             <h1>Logo / 图标转 SVG</h1>
           </div>
-          <dl className="task-summary">
+          <dl className="task-summary" data-edit-id="result-task-summary" data-edit-label="Task summary">
             <div>
               <dt>状态</dt>
               <dd>
@@ -328,10 +328,14 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
           </dl>
         </div>
 
-        {message ? <p className={`status ${status}`}>{message}</p> : null}
+        {message ? (
+          <p className={`status ${status}`} data-edit-id="result-status" data-edit-label="Result status">
+            {message}
+          </p>
+        ) : null}
 
         {suitability ? (
-          <section className="analysis-card simple-analysis">
+          <section className="analysis-card simple-analysis" data-edit-id="result-analysis-card" data-edit-label="Image analysis card">
             <div>
               <h2>图片提示</h2>
               <p>{suitability}</p>
@@ -348,7 +352,7 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
         ) : null}
 
         {uniqueWarnings.length ? (
-          <section className="warning-box">
+          <section className="warning-box" data-edit-id="result-warning-box" data-edit-label="Warnings box">
             <h2>提示</h2>
             <ul>
               {uniqueWarnings.map((warning) => (
@@ -359,7 +363,7 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
         ) : null}
 
         {stats ? (
-          <dl className="stats-row">
+          <dl className="stats-row" data-edit-id="result-stats-row" data-edit-label="Result stats row">
             <div>
               <dt>转换模式</dt>
               <dd>{getModeLabel(stats.mode)}</dd>
@@ -391,8 +395,8 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
           </dl>
         ) : null}
 
-        <section className="compare-grid result-compare">
-          <div className="preview-pane">
+        <section className="compare-grid result-compare" data-edit-id="result-preview-compare" data-edit-label="Preview compare grid">
+          <div className="preview-pane" data-edit-id="result-original-preview-pane" data-edit-label="Original preview pane">
             <h2>原图</h2>
             <div className="preview-frame">
               {originalFailed || !originalUrl ? (
@@ -403,7 +407,7 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
             </div>
           </div>
 
-          <div className="preview-pane">
+          <div className="preview-pane" data-edit-id="result-svg-preview-pane" data-edit-label="SVG preview pane">
             <h2>SVG 结果</h2>
             <div className="preview-frame checkerboard">
               {!svgFailed && svgPreviewUrl ? (
@@ -422,14 +426,14 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
           </div>
         </section>
 
-        <details className="ocr-card">
+        <details className="ocr-card" data-edit-id="result-ocr-card" data-edit-label="OCR card">
           <summary>文字识别与重排</summary>
           <p className="preview-note">OCR 结果需要人工校对，字体和排版第一版仅做基础还原。</p>
-          <div className="ocr-actions">
-            <button className="primary-button" type="button" disabled={isGenerating || isRunningOcr || !currentTaskId} onClick={handleRunOcr}>
+          <div className="ocr-actions" data-edit-id="result-ocr-actions" data-edit-label="OCR actions">
+            <button className="primary-button" type="button" disabled={isGenerating || isRunningOcr || !currentTaskId} onClick={handleRunOcr} data-edit-id="result-run-ocr-button" data-edit-label="Run OCR button">
               {isRunningOcr ? "识别中..." : "识别文字"}
             </button>
-            <button className="secondary-button" type="button" disabled={isGeneratingLayout || !currentTaskId} onClick={addOcrItem}>
+            <button className="secondary-button" type="button" disabled={isGeneratingLayout || !currentTaskId} onClick={addOcrItem} data-edit-id="result-add-ocr-item-button" data-edit-label="Add OCR item button">
               新增文字
             </button>
             <button
@@ -437,6 +441,8 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
               type="button"
               disabled={isGeneratingLayout || !ocrItems.length}
               onClick={handleGenerateTextLayout}
+              data-edit-id="result-generate-text-layout-button"
+              data-edit-label="Generate text layout button"
             >
               {isGeneratingLayout ? "生成中..." : "生成文字排版 SVG"}
             </button>
@@ -445,6 +451,8 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
               type="button"
               disabled={!currentTask?.text_layout_svg_url || isGeneratingLayout}
               onClick={() => handleDownload("text_layout_svg")}
+              data-edit-id="result-download-text-svg-button"
+              data-edit-label="Download text SVG button"
             >
               下载文字 SVG
             </button>
@@ -453,13 +461,15 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
               type="button"
               disabled={!currentTask?.text_layout_pdf_url || isGeneratingLayout}
               onClick={() => handleDownload("text_layout_pdf")}
+              data-edit-id="result-download-text-pdf-button"
+              data-edit-label="Download text PDF button"
             >
               下载文字 PDF
             </button>
           </div>
           {ocrMessage ? <p className="preview-note">{ocrMessage}</p> : null}
           {ocrItems.length ? (
-            <div className="ocr-list">
+            <div className="ocr-list" data-edit-id="result-ocr-list" data-edit-label="OCR item list">
               {ocrItems.map((item, index) => (
                 <label className="ocr-item" key={item.id || index}>
                   <span>
@@ -479,7 +489,7 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
           ) : (
             <p className="preview-placeholder">识别后会显示可编辑文字列表</p>
           )}
-          <div className="preview-frame checkerboard text-layout-preview">
+          <div className="preview-frame checkerboard text-layout-preview" data-edit-id="result-text-layout-preview" data-edit-label="Text layout preview">
             {!textLayoutFailed && textLayoutUrl ? (
               <img src={textLayoutUrl} alt="文字排版 SVG 预览" onError={() => setTextLayoutFailed(true)} />
             ) : textLayoutFailed ? (
@@ -490,14 +500,14 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
           </div>
         </details>
 
-        <div className="action-row">
-          <button className="primary-button" type="button" disabled={isGenerating || !currentTaskId} onClick={() => runVectorize(params)}>
+        <div className="action-row" data-edit-id="result-actions" data-edit-label="Result actions">
+          <button className="primary-button" type="button" disabled={isGenerating || !currentTaskId} onClick={() => runVectorize(params)} data-edit-id="result-regenerate-button" data-edit-label="Regenerate SVG button">
             {isGenerating ? "生成中..." : "重新生成 SVG"}
           </button>
-          <button className="primary-button" type="button" disabled={!result?.svg_url || isGenerating} onClick={() => handleDownload("svg")}>
+          <button className="primary-button" type="button" disabled={!result?.svg_url || isGenerating} onClick={() => handleDownload("svg")} data-edit-id="result-download-svg-button" data-edit-label="Download SVG button">
             下载 SVG
           </button>
-          <button className="secondary-button" type="button" disabled={!pngPreviewUrl || isGenerating} onClick={() => handleDownload("png")}>
+          <button className="secondary-button" type="button" disabled={!pngPreviewUrl || isGenerating} onClick={() => handleDownload("png")} data-edit-id="result-download-png-button" data-edit-label="Download PNG button">
             下载 PNG 预览图
           </button>
           <button
@@ -506,13 +516,15 @@ export default function ResultPage({ upload, taskId, onBack, onHistory }) {
             disabled={!result?.pdf_url || isGenerating}
             title={result?.pdf_url ? "下载 PDF" : "PDF 暂不可用，请下载 SVG 后用 Illustrator 打开另存为 PDF"}
             onClick={() => handleDownload("pdf")}
+            data-edit-id="result-download-pdf-button"
+            data-edit-label="Download PDF button"
           >
             下载 PDF
           </button>
-          <button className="secondary-button" type="button" onClick={onHistory}>
+          <button className="secondary-button" type="button" onClick={onHistory} data-edit-id="result-history-button" data-edit-label="Open history button">
             返回历史记录
           </button>
-          <button className="secondary-button" type="button" onClick={onBack}>
+          <button className="secondary-button" type="button" onClick={onBack} data-edit-id="result-back-button" data-edit-label="Back to upload button">
             返回上传页
           </button>
         </div>

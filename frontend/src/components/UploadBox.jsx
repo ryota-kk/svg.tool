@@ -16,6 +16,8 @@ export default function UploadBox({ disabled, onFileSelected }) {
   return (
     <section
       className={`upload-box${isDragging ? " is-dragging" : ""}`}
+      data-edit-id="upload-dropzone"
+      data-edit-label="Upload dropzone"
       onClick={() => inputRef.current?.click()}
       onDragEnter={(event) => {
         event.preventDefault();
