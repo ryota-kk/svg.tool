@@ -2,7 +2,7 @@ export default function PersonalHomePage({ onOpenVector }) {
   return (
     <main className="site-home" data-edit-id="home-page" data-edit-label="Personal home page">
       <section className="site-hero" data-edit-id="home-hero" data-edit-label="Home hero">
-        <p className="site-eyebrow" data-edit-id="home-eyebrow" data-edit-label="Home eyebrow">Personal Tools2</p>
+        <p className="site-eyebrow" data-edit-id="home-eyebrow" data-edit-label="Home eyebrow">Personal Tools</p>
         <h1>印前与标签图形小工具</h1>
         <p className="site-intro">
           面向标签印刷、广告制作和图形整理的本地 Web 工具集合。当前主工具是位图转矢量图，用于把 JPG、PNG、

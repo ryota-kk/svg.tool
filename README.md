@@ -161,7 +161,35 @@ Planned deployment:
 - Personal website homepage: `/`
 - Vectorizer tool page: `/vector`
 
-For deployment, set `VITE_API_BASE_URL` in Vercel to the Railway backend URL.
+### Deploy Frontend to Vercel
+
+When importing this GitHub repository into Vercel, deploy only the frontend app:
+
+```text
+Root Directory: frontend
+Framework Preset: Vite
+Build Command: npm run build
+Output Directory: dist
+Install Command: npm install
+```
+
+Set this Vercel environment variable:
+
+```env
+VITE_API_BASE_URL=https://your-railway-backend-url
+```
+
+`frontend/vercel.json` keeps direct visits to `/`, `/vector`, `/history`, and `/result/{task_id}` working as a single-page React app.
+
+### Deploy Backend to Railway
+
+Deploy the `backend` directory as the FastAPI service. The local start command is:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+On Railway, use the platform-provided port if needed, and set any backend environment variables from `backend/.env.example`.
 
 ## Tests
 
