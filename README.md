@@ -2,7 +2,7 @@
 
 Label Vectorizer 是一个面向标签印刷、广告制作和图形整理场景的 Web MVP。
 
-当前主功能是把用户上传的 JPG / JPEG / PNG 位图转换为可在 Adobe Illustrator 中打开和二次编辑的 SVG 文件，并提供 PNG 预览、PDF 导出和历史任务查看能力。项目当前处于 MVP 测试阶段，后续计划将前端部署到 Vercel，后端部署到 Railway，主域名作为个人网站，工具页面放在 `/vector`。
+当前主功能是把用户上传的 JPG / JPEG / PNG 位图转换为可在 Adobe Illustrator 中打开和二次编辑的 SVG 文件，并提供 PNG 预览、PDF 导出和历史任务查看能力。项目当前处于 MVP 测试阶段，计划将前端部署到 Vercel，后端部署到 Render，主域名作为个人网站，工具页面放在 `/vector`。
 
 ## Project Structure
 
@@ -157,7 +157,7 @@ Not deployed yet.
 Planned deployment:
 
 - Frontend: Vercel
-- Backend: Railway
+- Backend: Render
 - Personal website homepage: `/`
 - Vectorizer tool page: `/vector`
 
@@ -176,20 +176,44 @@ Install Command: npm install
 Set this Vercel environment variable:
 
 ```env
-VITE_API_BASE_URL=https://your-railway-backend-url
+VITE_API_BASE_URL=https://your-render-backend-url
 ```
 
 `frontend/vercel.json` keeps direct visits to `/`, `/vector`, `/history`, and `/result/{task_id}` working as a single-page React app.
 
-### Deploy Backend to Railway
+### Deploy Backend to Render
 
-Deploy the `backend` directory as the FastAPI service. The local start command is:
+Create a Render Web Service from this repository and deploy the `backend` directory.
+
+Recommended Render settings:
+
+```text
+Root Directory: backend
+Runtime: Python 3
+Build Command: pip install -r requirements.txt
+Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Health Check Path: /health
+```
+
+Local start command:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-On Railway, use the platform-provided port if needed, and set any backend environment variables from `backend/.env.example`.
+Set backend environment variables from `backend/.env.example`.
+
+For Render, recommended values are:
+
+```env
+ALLOWED_ORIGINS=http://localhost:5173,https://your-vercel-frontend.vercel.app
+STORAGE_DIR=/tmp/storage
+DATABASE_PATH=/tmp/storage/label_vectorizer.db
+OCR_ENABLED=false
+TESSERACT_CMD=
+```
+
+`/tmp/storage` is simple for MVP testing, but files may be ephemeral on hosted platforms. Use persistent disk storage for production usage if users need historical files to survive restarts.
 
 ## Tests
 
@@ -225,4 +249,4 @@ Before committing, check:
 - No local SQLite database is included
 - No `node_modules/`, `dist/`, `.venv/`, caches, or logs are included
 
-This repository is ready to be used as a local MVP codebase and as a starting point for later Vercel + Railway deployment.
+This repository is ready to be used as a local MVP codebase and as a starting point for later Vercel + Render deployment.

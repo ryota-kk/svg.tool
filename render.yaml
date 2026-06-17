@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: label-vectorizer-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:5173,https://your-vercel-frontend.vercel.app
+      - key: STORAGE_DIR
+        value: /tmp/storage
+      - key: DATABASE_PATH
+        value: /tmp/storage/label_vectorizer.db
+      - key: OCR_ENABLED
+        value: "false"

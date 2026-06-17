@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.api import cutline, ocr, tasks, upload, vectorize
-from app.utils.config import STORAGE_DIR, ensure_storage_dirs
+from app.utils.config import STORAGE_DIR, ensure_storage_dirs, get_allowed_origins
 from app.utils.database import init_db
 
 ensure_storage_dirs()
@@ -13,7 +13,7 @@ app = FastAPI(title="Label Vectorizer API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=get_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
